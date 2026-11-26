@@ -51,6 +51,8 @@ See [pyproject.toml](pyproject.toml) and [uv.lock](uv.lock) for complete depende
 pml-playground/
 ├── streamlit_app.py          # Main application shell & year selector
 ├── llm.py                    # Shared OpenAI-compatible LLM client helper
+├── assets/                   # Images and static media
+│   └── logo.jpg              # 2025 class logo
 ├── years/
 │   ├── 2025/
 │   │   ├── README.md         # 2025 class documentation

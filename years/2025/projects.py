@@ -446,7 +446,7 @@ def project_christmas_wishlist(api_key: str, api_endpoint: str):
 
 BRANDING = {
     "title": "PML 2025 students using an LLM named",
-    "logo": "logo.jpg",
+    "logo": "assets/logo.jpg",
     "url": "https://chat.ilsp.gr",
 }
 
