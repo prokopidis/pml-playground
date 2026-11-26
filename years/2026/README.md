@@ -8,6 +8,12 @@
 
 Explain complex concepts tailored to a selected target audience (five-year-old, high school student, or university professor) in English or Greek.
 
+### Example: Coding Assistant
+
+* Example template (adapted from the 2025 class): [example_coding_assistant.py](./example_coding_assistant.py)
+
+Explain code, fix bugs, or generate code in English or Greek.
+
 ## Adding Projects
 
 1. Create a new file in `years/2026/` (e.g., `years/2026/my_app.py`). Do not edit `projects.py`.
