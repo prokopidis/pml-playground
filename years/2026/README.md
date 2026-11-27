@@ -4,13 +4,13 @@
 
 ### Example: Concept Explainer
 
-* Example template (adapted from the 2025 class): [example_concept_explainer.py](./example_concept_explainer.py)
+* Template: [example_concept_explainer.py](./example_concept_explainer.py)
 
 Explain complex concepts tailored to a selected target audience (five-year-old, high school student, or university professor) in English or Greek.
 
 ### Example: Coding Assistant
 
-* Example template (adapted from the 2025 class): [example_coding_assistant.py](./example_coding_assistant.py)
+* Template: [example_coding_assistant.py](./example_coding_assistant.py)
 
 Explain code, fix bugs, or generate code in English or Greek.
 
@@ -29,5 +29,4 @@ Explain code, fix bugs, or generate code in English or Greek.
        st.header(TITLE)
        ...
    ```
-
 3. Document the module and its contributors in this file.

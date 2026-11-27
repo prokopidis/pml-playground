@@ -5,12 +5,12 @@ TITLE = "Example: Concept Explainer"
 
 
 def run(api_key: str, api_endpoint: str):
-    """Example module adapted from the 2025 class."""
+    """Example module."""
     st.header("Concept Explainer (Example)")
-    st.caption("Example module from the 2025 class — use this file as a template.")
-    st.write("Enter a complex topic and select an audience.")
+    st.caption("Example module - use this file as a template.")
+    st.write("Enter a concept and select an audience.")
 
-    topic_input = st.text_area("Enter the concept to explain", height=100)
+    topic_input = st.text_area("Concept to explain", height=100)
 
     complexity_level = st.selectbox(
         "Target Audience",

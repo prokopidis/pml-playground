@@ -5,9 +5,9 @@ TITLE = "Example: Coding Assistant"
 
 
 def run(api_key: str, api_endpoint: str):
-    """Example module adapted from the 2025 class."""
+    """Example module."""
     st.header("Coding Assistant (Example)")
-    st.caption("Example module from the 2025 class — use this file as a template.")
+    st.caption("Example module - use this file as a template.")
     st.write("Explain code, fix bugs, or generate code.")
 
     mode = st.selectbox(
