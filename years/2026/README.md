@@ -2,6 +2,12 @@
 
 ## Modules
 
+### Job Finder
+
+* Δημήτρης Δούμας, Δημήτρης Κυριαζής, Συμεών-Ιωάννης Λαδόπουλος ([job_finder.py](./job_finder.py))
+
+Suggests a career path in English or Greek based on hobbies, character traits, favorite school subjects, and expected yearly income.
+
 ### Example: Concept Explainer
 
 * Template: [example_concept_explainer.py](./example_concept_explainer.py)
