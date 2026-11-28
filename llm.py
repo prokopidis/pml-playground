@@ -13,13 +13,15 @@ def get_active_model() -> str:
     return st.session_state.get("selected_model", DEFAULT_MODEL_NAME)
 
 
-def query_llm(
-    prompt: str,
+def chat_llm(
+    messages: list[dict[str, str]],
     api_key: str,
     api_endpoint: str,
     model_name: str | None = None,
+    temperature: float = 0.7,
+    max_tokens: int = 500,
 ) -> str:
-    """Execute a chat completion request against an OpenAI-compatible LLM endpoint."""
+    """Execute a multi-turn chat completion request against an OpenAI-compatible endpoint."""
     if not api_key:
         return "Error: API Key is missing. Please configure the application."
 
@@ -38,11 +40,9 @@ def query_llm(
 
         response = client.chat.completions.create(
             model=resolved_model,
-            messages=[
-                {"role": "user", "content": prompt}
-            ],
-            temperature=0.7,
-            max_tokens=500,
+            messages=messages,
+            temperature=temperature,
+            max_tokens=max_tokens,
         )
 
         return response.choices[0].message.content
@@ -53,3 +53,18 @@ def query_llm(
     except Exception as e:
         logger.error(f"General Error: {e}")
         return f"An unexpected error occurred: {str(e)}"
+
+
+def query_llm(
+    prompt: str,
+    api_key: str,
+    api_endpoint: str,
+    model_name: str | None = None,
+) -> str:
+    """Execute a single-turn chat completion request against an OpenAI-compatible endpoint."""
+    return chat_llm(
+        [{"role": "user", "content": prompt}],
+        api_key,
+        api_endpoint,
+        model_name=model_name,
+    )

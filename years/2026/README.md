@@ -14,6 +14,18 @@ Explain complex concepts tailored to a selected target audience (five-year-old, 
 
 Explain code, fix bugs, or generate code in English or Greek.
 
+### Example: Guess My City
+
+* Multi-turn city deduction with `matplotlib` & `seaborn`: [example_guess_my_city.py](./example_guess_my_city.py)
+
+Supports Europe (default) and Greece (obscure towns). Computes exact Haversine distances and compass bearings in Python, renders a `seaborn` scatter radar after each turn, and uses `chat_llm()` for clues.
+
+### Example: Multi-Turn Guessing Game
+
+* Minimal multi-turn starter template: [example_multi_turn_game.py](./example_multi_turn_game.py)
+
+Minimal 20-questions guessing game using `chat_llm()` and a namespaced `st.session_state` key.
+
 ## Adding Projects
 
 1. Create a new file in `years/2026/` (e.g., `years/2026/my_app.py`). Do not edit `projects.py`.
