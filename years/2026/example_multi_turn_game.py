@@ -2,12 +2,17 @@ import streamlit as st
 from llm import chat_llm, get_active_model
 
 TITLE = "Example: Multi-Turn Guessing Game"
-STATE_KEY = "template_multi_turn_game_messages"
-SYSTEM_PROMPT = (
-    "You are hosting a 20-questions guessing game. "
-    "Ask one clear yes/no question per turn to guess what the player is thinking of. "
-    "When confident, make a final guess."
-)
+STATE_KEY = "example_multi_turn_game_messages"
+LANG_KEY = "example_multi_turn_game_lang"
+
+
+def _build_system_prompt(language: str) -> str:
+    return (
+        f"You are hosting a 20-questions guessing game in {language}. "
+        f"Communicate exclusively in {language}. "
+        "Ask one clear yes/no question per turn to guess what the player is thinking of. "
+        "When confident, make a final guess."
+    )
 
 
 def run(api_key: str, api_endpoint: str):
@@ -15,14 +20,17 @@ def run(api_key: str, api_endpoint: str):
     st.header(TITLE)
     st.caption("Minimal multi-turn template — copy and adapt this file.")
 
-    if STATE_KEY not in st.session_state:
+    language = st.radio("Language", ["English", "Greek"], horizontal=True)
+
+    if STATE_KEY not in st.session_state or st.session_state.get(LANG_KEY) != language:
+        st.session_state[LANG_KEY] = language
         st.session_state[STATE_KEY] = [
-            {"role": "system", "content": SYSTEM_PROMPT},
+            {"role": "system", "content": _build_system_prompt(language)},
         ]
 
     if st.button("Reset"):
         st.session_state[STATE_KEY] = [
-            {"role": "system", "content": SYSTEM_PROMPT},
+            {"role": "system", "content": _build_system_prompt(language)},
         ]
         st.rerun()
 
@@ -31,7 +39,13 @@ def run(api_key: str, api_endpoint: str):
             with st.chat_message(msg["role"]):
                 st.markdown(msg["content"])
 
-    if user_msg := st.chat_input("Say 'Start' or answer Yes / No..."):
+    placeholder = (
+        "Πες «Αρχή» ή απάντησε Ναι / Όχι..."
+        if language == "Greek"
+        else "Say 'Start' or answer Yes / No..."
+    )
+
+    if user_msg := st.chat_input(placeholder):
         st.session_state[STATE_KEY].append({"role": "user", "content": user_msg})
         with st.chat_message("user"):
             st.markdown(user_msg)
