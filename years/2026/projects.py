@@ -45,6 +45,10 @@ def _discover_projects() -> dict:
             logger.exception(f"Failed to load 2026 module {path.name}: {e}")
             projects[f"{path.stem} (error)"] = _make_error_view(path.name, e)
 
+    default_title = "Example: Concept Explainer"
+    if default_title in projects:
+        projects = {default_title: projects.pop(default_title), **projects}
+
     return projects
 
 

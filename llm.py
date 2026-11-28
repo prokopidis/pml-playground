@@ -60,6 +60,7 @@ def query_llm(
     api_key: str,
     api_endpoint: str,
     model_name: str | None = None,
+    temperature: float = 0.7,
 ) -> str:
     """Execute a single-turn chat completion request against an OpenAI-compatible endpoint."""
     return chat_llm(
@@ -67,4 +68,5 @@ def query_llm(
         api_key,
         api_endpoint,
         model_name=model_name,
+        temperature=temperature,
     )

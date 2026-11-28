@@ -39,6 +39,8 @@ def run(api_key: str, api_endpoint: str):
         horizontal=True,
     )
 
+    temperature = st.slider("Creativity", 0.0, 1.0, 0.4, 0.1)
+
     if st.button("Generate Explanation"):
         if not topic_input:
             st.warning("Please enter a topic first.")
@@ -51,7 +53,7 @@ def run(api_key: str, api_endpoint: str):
         )
 
         with st.spinner(f"Consulting {get_active_model()}..."):
-            result = query_llm(final_prompt, api_key, api_endpoint)
+            result = query_llm(final_prompt, api_key, api_endpoint, temperature=temperature)
 
         st.subheader("Result")
         st.markdown(result)
