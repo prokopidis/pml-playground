@@ -6,7 +6,7 @@
 
 * Template: [example_concept_explainer.py](./example_concept_explainer.py)
 
-Explain complex concepts tailored to a selected target audience (five-year-old, high school student, or university professor) in English or Greek.
+Explain complex concepts tailored to a selected target audience (five-year-old, high school student, or university professor) in English or Greek, with TTS audio playback.
 
 ### Example: Coding Assistant
 
