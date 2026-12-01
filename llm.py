@@ -19,7 +19,7 @@ def chat_llm(
     api_endpoint: str,
     model_name: str | None = None,
     temperature: float = 0.7,
-    max_tokens: int = 500,
+    max_tokens: int = 8192,
 ) -> str:
     """Execute a multi-turn chat completion request against an OpenAI-compatible endpoint."""
     if not api_key:
