@@ -1,8 +1,25 @@
 import streamlit as st
+import re
 from llm import DEFAULT_MODEL_NAME as MODEL_NAME, query_llm
 
 TITLE = "Feynman"
 
+def format_latex_for_streamlit(text: str) -> str:
+    # Convert \[ ... \] to display math $$ ... $$ on its own lines
+    text = re.sub(
+        r"\\\[(.*?)\\\]",
+        lambda m: f"\n$$\n{m.group(1).strip()}\n$$\n",
+        text,
+        flags=re.DOTALL,
+    )
+    # Convert \( ... \) to inline math $...$ (stripping inner spaces)
+    text = re.sub(
+        r"\\\((.*?)\\\)",
+        lambda m: f"${m.group(1).strip()}$",
+        text,
+        flags=re.DOTALL,
+    )
+    return text
 
 def run(api_key: str, api_endpoint: str):
     """Example module."""
@@ -68,4 +85,4 @@ def run(api_key: str, api_endpoint: str):
             result = query_llm(final_prompt, api_key, api_endpoint)
 
         st.subheader("Result")
-        st.markdown(result)
+        st.markdown(format_latex_for_streamlit(result))
