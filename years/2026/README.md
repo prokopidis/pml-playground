@@ -8,6 +8,30 @@
 
 Suggests a career path in English or Greek based on hobbies, character traits, favorite school subjects, and expected yearly income.
 
+### Feynman
+
+* Βαλεντίνος Θεοφίλου
+
+Physics concept Explainer and problem solver.
+
+### Video-Game Suggestion
+
+* Στέφανος Δομπρίδης, Σωτήρης Βλάχος
+
+Video game suggestion system based on user preference.
+
+### Fuel Price Predictor
+
+* Γιώργο Μαμούδης Αλέξανδρος Ραφαήλ Τσιτίνης
+
+8-day forecast system for fuel prices.
+
+### Movie/TV-series Recommender system
+
+* Δημήτρης Παρώνης, Γιώργος Παρώνης
+
+Enter your preference and the system recommends a movie or tv series.
+
 ### Example: Concept Explainer
 
 * Template: [example_concept_explainer.py](./example_concept_explainer.py)
