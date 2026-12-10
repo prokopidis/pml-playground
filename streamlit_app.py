@@ -169,7 +169,7 @@ def render_header():
             <div class="header-center">
                 <h1 class="header-title">
                     <a href="{PROGRAM_URL}" target="_blank" rel="noopener noreferrer">
-                        PML Student Projects
+                        Προγραμματίζοντας το Αύριο<br> Student Showcase
                     </a>
                 </h1>
             </div>
@@ -209,7 +209,7 @@ def render_footer():
 
 def main():
     st.set_page_config(
-        page_title="PML Student Projects",
+        page_title="Προγραμματίζοντας το Αύριο: Student Showcase",
         layout="wide",
     )
     inject_styles()
