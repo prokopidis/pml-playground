@@ -111,6 +111,9 @@ def run(api_key: str, api_endpoint: str):
         st.subheader("Your Game Recommendation")
         st.markdown(result)
 
-        with st.spinner("Generating audio..."):
-            audio_bytes = asyncio.run( _synthesize_mp3(result, VOICES[output_language]))
-        st.audio(audio_bytes, format="audio/mp3")
+        try:
+            with st.spinner("Generating audio..."):
+                audio_bytes = asyncio.run(_synthesize_mp3(result, VOICES[output_language]))
+            st.audio(audio_bytes, format="audio/mp3")
+        except Exception as e:
+            st.warning(f"Audio generation failed: {e}")

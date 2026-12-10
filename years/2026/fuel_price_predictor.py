@@ -8,14 +8,18 @@ import streamlit as st
 
 TITLE = "Unleaded 95 Price predictor"
 
-lpath = "https://raw.githubusercontent.com/iMEdD-Lab/fuel_prices_data/refs/heads/main/national/prices_of_petrol.csv"
-df = pd.read_csv(lpath)
-df = df.dropna().copy()
-df["date"] = pd.to_datetime(df["date"], format="%d-%m-%y")
-df = df.sort_values("date", ascending=True).reset_index(drop=True)
-latest_date = df["date"].max().to_pydatetime()
+DATA_URL = "https://raw.githubusercontent.com/iMEdD-Lab/fuel_prices_data/refs/heads/main/national/prices_of_petrol.csv"
 
-df = df[df["date"] >= "2025-01-01"].reset_index(drop=True)
+
+@st.cache_data(ttl=3600, show_spinner=False)
+def load_fuel_data():
+    """Fetch and preprocess national unleaded 95 fuel price data."""
+    df = pd.read_csv(DATA_URL).dropna().copy()
+    df["date"] = pd.to_datetime(df["date"], format="%d-%m-%y")
+    df = df.sort_values("date", ascending=True).reset_index(drop=True)
+    latest_date = df["date"].max().to_pydatetime()
+    df = df[df["date"] >= "2025-01-01"].reset_index(drop=True)
+    return df, latest_date
 
 
 def fit_ols(X: np.ndarray, y: np.ndarray) -> np.ndarray:
@@ -29,7 +33,7 @@ def predict_ols(coeffs: np.ndarray, x: np.ndarray) -> float:
     return float(np.dot(x, coeffs[:-1]) + coeffs[-1])
 
 
-def test(day_to_test):
+def test(df: pd.DataFrame, day_to_test):
     start_date = day_to_test - timedelta(days=8)
     y_test_df = df[(df["date"] > start_date) & (df["date"] <= day_to_test)]["unleaded_95"]
     n_days = len(y_test_df)
@@ -55,7 +59,7 @@ def test(day_to_test):
     return preds, y_test_df
 
 
-def train():
+def train(df: pd.DataFrame, latest_date):
     d_trains = []
     for d in range(1, 9):
         temp = df[["date", "unleaded_95"]].copy()
@@ -74,7 +78,7 @@ def train():
     return d_trains
 
 
-def predict(d_trains, day_to_predict):
+def predict(df: pd.DataFrame, latest_date, d_trains, day_to_predict):
     days_count = (day_to_predict - latest_date).days
     preds = []
     anchor_df = df[df["date"] <= latest_date]
@@ -90,6 +94,9 @@ def run(api_key: str, api_endpoint: str):
     st.caption("Γιώργος Μαμούδης, Αλέξανδρος Τσιτίνης")
     st.write("Predicts unleaded 95 prices for the next 8 days.")
 
+    with st.spinner("Loading fuel price dataset..."):
+        df, latest_date = load_fuel_data()
+
     mode = st.selectbox("Task", ["Test", "Predict"])
 
     if mode == "Predict":
@@ -103,9 +110,9 @@ def run(api_key: str, api_endpoint: str):
             if not predict_date:
                 st.warning("Please select a date first.")
                 return
-            d_trains = train()
+            d_trains = train(df, latest_date)
             pd_predict_date = pd.Timestamp(predict_date)
-            predictions, days_count = predict(d_trains, pd_predict_date)
+            predictions, days_count = predict(df, latest_date, d_trains, pd_predict_date)
 
             st.subheader("Result")
             st.markdown(f"Predicted price = {predictions[-1]:.3f}")
@@ -124,6 +131,7 @@ def run(api_key: str, api_endpoint: str):
             ax.legend()
             plt.tight_layout()
             st.pyplot(fig)
+            plt.close(fig)
 
     elif mode == "Test":
         test_date = st.date_input(
@@ -137,7 +145,7 @@ def run(api_key: str, api_endpoint: str):
             if not test_date:
                 st.warning("Please select a date first.")
                 return
-            preds, y_test = test(pd_test_date)
+            preds, y_test = test(df, pd_test_date)
             mae2 = float(np.mean(np.abs(y_test.to_numpy() - np.array(preds))))
             st.subheader("Result")
             st.markdown(
@@ -156,3 +164,4 @@ def run(api_key: str, api_endpoint: str):
             ax3.set_ylim(min_val - 0.015, max_val + 0.015)
             plt.tight_layout()
             st.pyplot(fig)
+            plt.close(fig)

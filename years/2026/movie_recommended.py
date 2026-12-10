@@ -1,9 +1,9 @@
 # Δημήτρης Παρώνης, Γιώργος Παρώνης.
 
 import streamlit as st
-from llm import DEFAULT_MODEL_NAME as MODEL_NAME, query_llm
+from llm import get_active_model, query_llm
 
-TITLE = "Movie Recomendations"
+TITLE = "Movie Recommendations"
 
 
 def run(api_key: str, api_endpoint: str):
@@ -54,15 +54,18 @@ def run(api_key: str, api_endpoint: str):
 
         if mode == "Movie":
             prompt = (
-                f" Πρότεινε μια ταινία με τις παρακάτω πληροφορίες:{user_input} η οποία έχει διάρκεια {runtime} λεπτών και κυκλοφόρησε την δεκαετία του {year} και είναι ταινία είδους {genre} που έχει κερδίσει oscar award = {award} \n\n"
-                f"Follow the promt and don't contain the amount or year of the awards. Output in {language}.\n\n"
+                f"Recommend a movie based on these preferences: '{user_input}'. "
+                f"Runtime: {runtime} minutes, release decade: {year}, genre: {genre}, won an Oscar: {award}. "
+                f"Do not mention the number or year of awards. Output in {language}."
             )
         elif mode == 'TV Series':
-            prompt = (f" Πρότεινε μια τηλεοπτική σειρά με τις παρακάτω πληροφορίες:{user_input} η οποία έχει διάρκεια {runtime} σαιζόνς και κυκλοφόρησς την δεκαετία του {year} και είναι σειρά είδους {genre} που έχει κερδίσει emmy award = {award} \n\n"
-                      f"Follow the promt and don't contain the amount or year of the awards. Output in {language}.\n\n"
+            prompt = (
+                f"Recommend a TV series based on these preferences: '{user_input}'. "
+                f"Length: {runtime}, release decade: {year}, genre: {genre}, won an Emmy: {award}. "
+                f"Do not mention the number or year of awards. Output in {language}."
             )
 
-        with st.spinner(f"Consulting {MODEL_NAME}..."):
+        with st.spinner(f"Consulting {get_active_model()}..."):
             result = query_llm(prompt, api_key, api_endpoint)
 
         st.subheader("Result")

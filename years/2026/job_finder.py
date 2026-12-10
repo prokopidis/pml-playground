@@ -1,5 +1,5 @@
 import streamlit as st
-from llm import DEFAULT_MODEL_NAME as MODEL_NAME, query_llm
+from llm import get_active_model, query_llm
 
 TITLE = "Job Finder"
 
@@ -57,7 +57,7 @@ def run(api_key: str, api_endpoint: str):
             f"Provide the explanation in {output_language}."
         )
 
-        with st.spinner(f"Consulting {MODEL_NAME}..."):
+        with st.spinner(f"Consulting {get_active_model()}..."):
             result = query_llm(final_prompt, api_key, api_endpoint)
 
         st.subheader("Result")

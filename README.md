@@ -4,7 +4,7 @@ Applications built by PML students with AI.
 
 ## Classes
 
-* [2026](./years/2026/README.md) — Example templates included
+* [2026](./years/2026/README.md) — 8 student-built modules
 * [2025](./years/2025/README.md) — 13 student-built modules
 
 ## Installation

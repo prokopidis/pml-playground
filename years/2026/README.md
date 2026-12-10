@@ -10,56 +10,50 @@ Suggests a career path in English or Greek based on hobbies, character traits, f
 
 ### Feynman
 
-* Βαλεντίνος Θεοφίλου
+* Βαλεντίνος Θεοφίλου ([Feynman.py](./Feynman.py))
 
 Physics concept Explainer and problem solver.
 
 ### Video-Game Suggestion
 
-* Στέφανος Δομπρίδης, Σωτήρης Βλάχος
+* Στέφανος Δομπρίδης, Σωτήρης Βλάχος ([game_suggestion.py](./game_suggestion.py))
 
 Video game suggestion system based on user preference.
 
 ### Fuel Price Predictor
 
-* Γιώργο Μαμούδης Αλέξανδρος Ραφαήλ Τσιτίνης
+* Γιώργος Μαμούδης, Αλέξανδρος Ραφαήλ Τσιτίνης ([fuel_price_predictor.py](./fuel_price_predictor.py))
 
 8-day forecast system for fuel prices.
 
 ### Movie/TV-series Recommender system
 
-* Δημήτρης Παρώνης, Γιώργος Παρώνης
+* Δημήτρης Παρώνης, Γιώργος Παρώνης ([movie_recommended.py](./movie_recommended.py))
 
 Enter your preference and the system recommends a movie or tv series.
 
-### Example: Concept Explainer
+### Ονομαστική γιορτή
 
-* Template: [example_concept_explainer.py](./example_concept_explainer.py)
+* Διώνη Γκουντή, Αλέξανδρος Κατσικάρης, Γιώργος Κιτσώνης ([name_days.py](./name_days.py))
 
-Explain complex concepts tailored to a selected target audience (five-year-old, high school student, or university professor) in English or Greek, with TTS audio playback.
+Find the nameday of a given name by religious tradition (Eastern Orthodox, Roman Catholic, Lutheran) in English or Greek.
 
-### Example: Coding Assistant
+### Ask mom
 
-* Template: [example_coding_assistant.py](./example_coding_assistant.py)
+* Αλέξανδρος Κατσικάρης, Παναγιώτης Σακελλαρίου ([ask_mom.py](./ask_mom.py))
 
-Explain code, fix bugs, or generate code in English or Greek.
+Answers everyday questions as a short parental monologue in a chosen mood and language (Greek, English, or Mandarin Chinese).
 
-### Example: Guess My City
+### Find the character
 
-* Multi-turn city deduction with `matplotlib` & `seaborn`: [example_guess_my_city.py](./example_guess_my_city.py)
+* Παναγιώτης Σακελλαρίου ([find_the_character.py](./find_the_character.py))
 
-Supports Europe (default) and Greece (obscure towns). Computes exact Haversine distances and compass bearings in Python, renders a `seaborn` scatter radar after each turn, and uses `chat_llm()` for clues.
-
-### Example: Multi-Turn Guessing Game
-
-* Minimal multi-turn starter template: [example_multi_turn_game.py](./example_multi_turn_game.py)
-
-Minimal 20-questions guessing game using `chat_llm()` and a namespaced `st.session_state` key.
+Multi-turn 5-questions guessing game where the LLM guesses a Lord of the Rings character in English or Greek.
 
 ## Adding Projects
 
 1. Create a new file in `years/2026/` (e.g., `years/2026/my_app.py`). Do not edit `projects.py`.
-2. Define `TITLE` and `run(api_key: str, api_endpoint: str)` in your file (see [example_concept_explainer.py](./example_concept_explainer.py)):
+2. Define `TITLE` and `run(api_key: str, api_endpoint: str)` in your file:
 
    ```python
    import streamlit as st

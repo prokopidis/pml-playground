@@ -1,6 +1,6 @@
 import streamlit as st
 import re
-from llm import DEFAULT_MODEL_NAME as MODEL_NAME, query_llm
+from llm import get_active_model, query_llm
 
 TITLE = "Feynman"
 
@@ -24,7 +24,7 @@ def format_latex_for_streamlit(text: str) -> str:
 def run(api_key: str, api_endpoint: str):
     """Example module."""
     st.header("Feynman (Physics Explainer and solver)")
-    st.caption("Enter a physics problem to solve, a physics concept to explain or get a physics problem to solve for practice")
+    st.caption("Βαλεντίνος Θεοφίλου — Enter a physics problem to solve, a physics concept to explain or get a physics problem to solve for practice")
     st.write("Enter a topic, choose language, select an academic level and choose the function.")
 
     topic_input = st.text_area("Topic", height=100)
@@ -81,7 +81,7 @@ def run(api_key: str, api_endpoint: str):
                     f"Provide the problem in {output_language}."
                     )
 
-        with st.spinner(f"Consulting {MODEL_NAME}..."):
+        with st.spinner(f"Consulting {get_active_model()}..."):
             result = query_llm(final_prompt, api_key, api_endpoint)
 
         st.subheader("Result")
