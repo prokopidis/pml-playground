@@ -183,7 +183,6 @@ def render_header():
 
 
 def render_footer():
-    models_text = " + ".join(f"<strong>{m}</strong>" for m in AVAILABLE_MODELS)
     st.markdown(
         f"""
         <div class="app-footer">
@@ -194,7 +193,7 @@ def render_footer():
             </div>
             <div class="footer-divider"></div>
             <div class="footer-powered">
-                Powered by {models_text}
+                Powered by <strong>Phos-14B-preview</strong> + <strong>Llama-Krikri-8B-Instruct-v1.5</strong>
             </div>
             <div class="footer-divider"></div>
             <div class="footer-logos">
@@ -218,9 +217,53 @@ def main():
     actual_api_key, actual_endpoint, credentials_loaded = load_credentials()
 
     with st.sidebar:
-        branding_container = st.container()
+        selected_year = st.selectbox("Select Year", AVAILABLE_YEARS, index=0)
+        project_modules, branding = load_year(selected_year)
+
+        st.title(branding.get("title", f"PML {selected_year}"))
+
+        logo_file = branding.get("logo")
+        target_url = branding.get("url")
+
+        if logo_file:
+            logo_path = Path(logo_file)
+            if logo_path.exists():
+                try:
+                    with open(logo_path, "rb") as f:
+                        img_bytes = f.read()
+                    encoded = base64.b64encode(img_bytes).decode()
+
+                    if target_url:
+                        html_code = f'''
+                            <a href="{target_url}" target="_blank">
+                                <img src="data:image/jpeg;base64,{encoded}" width="150" style="margin-top: 10px; margin-bottom: 10px;">
+                            </a>
+                        '''
+                    else:
+                        html_code = f'''
+                            <img src="data:image/jpeg;base64,{encoded}" width="150" style="margin-top: 10px; margin-bottom: 10px;">
+                        '''
+                    st.markdown(html_code, unsafe_allow_html=True)
+                except Exception as e:
+                    logger.error(f"Failed to process logo image: {e}")
+
+        if target_url:
+            st.markdown(f"[{target_url}]({target_url})")
+
         st.divider()
-        app_container = st.container()
+
+        st.subheader("Select App")
+        if project_modules:
+            selection = st.radio(
+                "Available Apps:",
+                list(project_modules.keys()),
+                key=f"selected_app_{selected_year}",
+                label_visibility="collapsed",
+            )
+        else:
+            selection = None
+            st.info(f"No projects available for {selected_year} yet.")
+
         st.divider()
 
         # --- CONFIGURATION (Expandable) ---
@@ -230,9 +273,6 @@ def main():
                 AVAILABLE_MODELS,
                 key="selected_model",
             )
-
-            selected_year = st.selectbox("Select Year", AVAILABLE_YEARS)
-            project_modules, branding = load_year(selected_year)
 
             if credentials_loaded:
                 st.success("Credentials loaded from Secrets.")
@@ -256,50 +296,6 @@ def main():
                 disabled=credentials_loaded,
                 help="Loaded from st.secrets" if credentials_loaded else "Enter endpoint",
             )
-
-        with branding_container:
-            st.title(branding.get("title", f"PML {selected_year}"))
-
-            logo_file = branding.get("logo")
-            target_url = branding.get("url")
-
-            if logo_file:
-                logo_path = Path(logo_file)
-                if logo_path.exists():
-                    try:
-                        with open(logo_path, "rb") as f:
-                            img_bytes = f.read()
-                        encoded = base64.b64encode(img_bytes).decode()
-
-                        if target_url:
-                            html_code = f'''
-                                <a href="{target_url}" target="_blank">
-                                    <img src="data:image/jpeg;base64,{encoded}" width="150" style="margin-top: 10px; margin-bottom: 10px;">
-                                </a>
-                            '''
-                        else:
-                            html_code = f'''
-                                <img src="data:image/jpeg;base64,{encoded}" width="150" style="margin-top: 10px; margin-bottom: 10px;">
-                            '''
-                        st.markdown(html_code, unsafe_allow_html=True)
-                    except Exception as e:
-                        logger.error(f"Failed to process logo image: {e}")
-
-            if target_url:
-                st.markdown(f"[{target_url}]({target_url})")
-
-        with app_container:
-            st.subheader("Select App")
-            if project_modules:
-                selection = st.radio(
-                    "Available Apps:",
-                    list(project_modules.keys()),
-                    key=f"selected_app_{selected_year}",
-                    label_visibility="collapsed",
-                )
-            else:
-                selection = None
-                st.info(f"No projects available for {selected_year} yet.")
 
     final_key = actual_api_key if credentials_loaded else api_key_input
     final_endpoint = actual_endpoint if credentials_loaded else endpoint_input
