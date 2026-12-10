@@ -4,8 +4,8 @@ from openai import OpenAI, OpenAIError
 
 logger = logging.getLogger(__name__)
 
-DEFAULT_MODEL_NAME = "phos-m3-14b"
-AVAILABLE_MODELS = ["phos-m3-14b", "krikri-8b"]
+DEFAULT_MODEL_NAME = "deepseek/deepseek-v4.1-flash-1017"
+AVAILABLE_MODELS = ["phos-m3-14b", "krikri-8b", "deepseek/deepseek-v4.1-flash-1017"]
 
 
 def get_active_model() -> str:
