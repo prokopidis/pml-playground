@@ -6,16 +6,27 @@ from pathlib import Path
 import streamlit as st
 from llm import AVAILABLE_MODELS
 
-logging.basicConfig(format='%(asctime)s - %(message)s', level=logging.INFO)
+logging.basicConfig(format="%(asctime)s - %(message)s", level=logging.INFO)
 logger = logging.getLogger(__name__)
 
 YEARS_DIR = Path(__file__).parent / "years"
 AVAILABLE_YEARS = ["2026", "2025"]
 
+HAU_LOGO = "https://siteresources.blob.core.windows.net/siteresourcescontainer/hauportal/media/root/settings/footer/logo.svg"
+LATSIS_LOGO = "https://www.protovoulia21.gr/wp-content/uploads/2019/11/idryma-latsi-GR.png"
+PHAROS_LOGO = "https://www.pharos-aifactory.eu/wp-content/uploads/2024/05/2026-PHAROS_LOGOS_SUDTITLE.png"
+ILSP_LOGO = "https://www.ilsp.gr/wp-content/uploads/2026/07/AthenaRC_ILSP_Logo_EN_Standard_Colour.png"
+
+PROGRAM_URL = "https://www.hau.gr/el-gr/training/news/2025/11/programmatizontas-to-avrio"
+PHAROS_URL = "https://www.pharos-aifactory.eu/"
+ILSP_URL = "https://www.ilsp.gr/"
+
 
 def load_year(year: str) -> tuple[dict, dict]:
     """Load PROJECTS and BRANDING mappings for a given class year."""
     module_path = YEARS_DIR / year / "projects.py"
+    if not module_path.exists():
+        return {}, {}
     spec = importlib.util.spec_from_file_location(f"years_{year}_projects", module_path)
     if spec is None or spec.loader is None:
         return {}, {}
@@ -47,13 +58,163 @@ def load_credentials() -> tuple[str, str, bool]:
     return "", "", False
 
 
+def inject_styles():
+    st.markdown(
+        """
+        <style>
+        .main-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1.5rem;
+            background: #FFFFFF;
+            border: 1px solid #E2E8F0;
+            border-bottom: 4px solid #002B5C;
+            border-radius: 14px;
+            padding: 1rem 1.75rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+            overflow: hidden;
+        }
+        .header-logo-left img {
+            height: 60px;
+            width: auto;
+            object-fit: contain;
+        }
+        .header-logo-right img {
+            height: 200px;
+            width: auto;
+            object-fit: contain;
+            margin: -34px -12px;
+        }
+        .header-center {
+            text-align: center;
+            flex: 1;
+        }
+        .header-title {
+            margin: 0;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #002B5C;
+            line-height: 1.25;
+        }
+        .header-title a {
+            color: #002B5C !important;
+            text-decoration: none;
+        }
+        .header-title a:hover {
+            text-decoration: underline;
+        }
+        .app-footer {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            background: #F8FAFC;
+            border: 1px solid #E2E8F0;
+            border-radius: 12px;
+            padding: 0.85rem 1.5rem;
+            margin-top: 2.5rem;
+        }
+        .footer-logos {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+        .footer-logos img {
+            height: 36px;
+            max-width: 165px;
+            width: auto;
+            object-fit: contain;
+        }
+        .footer-divider {
+            width: 1px;
+            height: 26px;
+            background: #CBD5E1;
+        }
+        .footer-powered {
+            font-size: 0.88rem;
+            color: #334155;
+            font-weight: 500;
+        }
+        .footer-powered strong {
+            color: #002B5C;
+        }
+        @media (max-width: 768px) {
+            .main-header {
+                flex-direction: column;
+                text-align: center;
+            }
+            .header-logo-right img {
+                margin: 0;
+            }
+        }
+        </style>
+        """,
+        unsafe_allow_html=True,
+    )
+
+
+def render_header():
+    st.markdown(
+        f"""
+        <div class="main-header">
+            <div class="header-logo-left">
+                <a href="{PROGRAM_URL}" target="_blank" rel="noopener noreferrer">
+                    <img src="{HAU_LOGO}" alt="Hellenic American Union" />
+                </a>
+            </div>
+            <div class="header-center">
+                <h1 class="header-title">
+                    <a href="{PROGRAM_URL}" target="_blank" rel="noopener noreferrer">
+                        PML Student Projects
+                    </a>
+                </h1>
+            </div>
+            <div class="header-logo-right">
+                <img src="{LATSIS_LOGO}" alt="John S. Latsis Public Benefit Foundation" />
+            </div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+
+
+def render_footer():
+    models_text = " + ".join(f"<strong>{m}</strong>" for m in AVAILABLE_MODELS)
+    st.markdown(
+        f"""
+        <div class="app-footer">
+            <div class="footer-logos">
+                <a href="{PHAROS_URL}" target="_blank" rel="noopener noreferrer">
+                    <img src="{PHAROS_LOGO}" alt="Pharos Greek AI Factory" />
+                </a>
+            </div>
+            <div class="footer-divider"></div>
+            <div class="footer-powered">
+                Powered by {models_text}
+            </div>
+            <div class="footer-divider"></div>
+            <div class="footer-logos">
+                <a href="{ILSP_URL}" target="_blank" rel="noopener noreferrer">
+                    <img src="{ILSP_LOGO}" alt="Athena R.C. / ILSP" />
+                </a>
+            </div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+
+
 def main():
     st.set_page_config(
         page_title="PML Student Projects",
         layout="wide",
     )
+    inject_styles()
 
-    # Retrieve Secrets
     actual_api_key, actual_endpoint, credentials_loaded = load_credentials()
 
     with st.sidebar:
@@ -130,13 +291,20 @@ def main():
         with app_container:
             st.subheader("Select App")
             if project_modules:
-                selection = st.radio("Available Apps:", list(project_modules.keys()))
+                selection = st.radio(
+                    "Available Apps:",
+                    list(project_modules.keys()),
+                    key=f"selected_app_{selected_year}",
+                    label_visibility="collapsed",
+                )
             else:
                 selection = None
                 st.info(f"No projects available for {selected_year} yet.")
 
     final_key = actual_api_key if credentials_loaded else api_key_input
     final_endpoint = actual_endpoint if credentials_loaded else endpoint_input
+
+    render_header()
 
     if selection and selection in project_modules:
         try:
@@ -146,6 +314,8 @@ def main():
     elif not project_modules:
         st.header(f"PML {selected_year}")
         st.info(f"No student projects have been added for {selected_year} yet.")
+
+    render_footer()
 
 
 if __name__ == "__main__":

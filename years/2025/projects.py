@@ -465,3 +465,5 @@ PROJECTS = {
     "Music Recommender": music_recommendator,
     "Christmas Presents Ideas": project_christmas_wishlist,
 }
+
+PROJECTS = dict(sorted(PROJECTS.items(), key=lambda item: item[0].lower()))

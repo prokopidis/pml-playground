@@ -40,11 +40,11 @@ def _discover_projects() -> dict:
             if not callable(run_fn):
                 raise ValueError("Missing callable `run(api_key, api_endpoint)`.")
 
-            group = 0 if title == "Job Finder" else 1
-            entries.append(((group, path.stem.lower()), title, run_fn))
+            entries.append((title.lower(), title, run_fn))
         except Exception as e:
             logger.exception(f"Failed to load 2026 module {path.name}: {e}")
-            entries.append(((1, path.stem.lower()), f"{path.stem} (error)", _make_error_view(path.name, e)))
+            err_title = f"{path.stem} (error)"
+            entries.append((err_title.lower(), err_title, _make_error_view(path.name, e)))
 
     entries.sort(key=lambda item: item[0])
     return {title: fn for _, title, fn in entries}
